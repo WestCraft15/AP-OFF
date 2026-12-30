@@ -1,10 +1,11 @@
 ﻿using FangamerRPG;
 using HarmonyLib;
+using Offipelago.FPGCmds;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Offipelago;
+namespace Offipelago.Patches;
 
 internal static partial class Patches
 {

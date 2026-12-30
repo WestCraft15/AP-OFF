@@ -3,17 +3,12 @@ Archipelago for OFF (2025).
 
 ## Requirements
 - OFF (Steam)
-- Visual Studio 2022
+- Visual Studio 2026
 
 ## Installation
-- Add MelonLoader to your copy of OFF.
-- Build the mod (see below).
-- Place Offipelago.dll and Archipelago.MultiClient.Net.dll in the Mods folder.
-
-## Building
-- Create a copy of `client/Properties/GamePath.props.template`.
-- Rename it to `GamePath.props`.
-- Optionally change the `GamePath` property in the file, if your OFF installation is in a different place.
+- Add [BepInEx 6.0.0-pre.2 (Mono)](https://github.com/BepInEx/BepInEx/releases/tag/v6.0.0-pre.2) to your copy of OFF.
+- Build the mod.
+- The plugin will be automatically placed in your OFF install (assuming it's in the default `C:\Program Files (x86)\Steam\steamapps\common\OFF`)
 
 ## OffExplorer
 A custom made event browser for OFF. Allows you to look through all actors in a room.

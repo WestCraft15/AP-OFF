@@ -1,6 +1,6 @@
 ﻿using FangamerRPG;
 
-namespace Offipelago;
+namespace Offipelago.Patches;
 
 internal static partial class Patches
 {
