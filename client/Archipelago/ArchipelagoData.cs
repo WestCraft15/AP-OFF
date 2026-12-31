@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Collections.Generic;
 
-namespace Offipelago.Archipelago
+namespace AP_OFF.Archipelago
 {
 	public class ArchipelagoData
 	{

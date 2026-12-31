@@ -1,11 +1,11 @@
-﻿using FangamerRPG;
+﻿using AP_OFF.FPGCmds;
+using FangamerRPG;
 using HarmonyLib;
-using Offipelago.FPGCmds;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Offipelago.Patches;
+namespace AP_OFF.Patches;
 
 internal static partial class Patches
 {
@@ -31,35 +31,26 @@ internal static partial class Patches
     private static FPGOverworldMode Overworld { get => FPGOverworldMode.instance; }
     private static FPGDatabase Database { get => FPGOverworldMode.instance.globalDatabase; }
 
-    /// <summary>
-    /// Gets an unpatched actor by it's <paramref name="eventID"/>. You will rarely need to use this instead of <c>GetActor()</c>.
-    /// </summary>
-    /// <param name="eventID">The id of the actor to find.</param>
-    /// <returns>The actor, if one was found. Null otherwise.</returns>
-    private static FPGLogicActor GetUnpatchedActor(int eventID)
-    {
-        return Object.FindObjectsByType<FPGLogicActor>(FindObjectsSortMode.None).FirstOrDefault(actor => actor.eventID == eventID && !actor.gameObject.scene.name.StartsWith("patch"));
-    }
+	/// <summary>
+	/// Gets an actor by it's <paramref name="eventID"/>.
+	/// </summary>
+	/// <param name="eventID">The id of the actor to find.</param>
+	/// <returns>The actor, if one was found. Null otherwise.</returns>
+	private static FPGLogicActor GetActor(int eventID) => GetPatchedActor(eventID) ?? GetUnpatchedActor(eventID);
+
+	/// <summary>
+	/// Gets an unpatched actor by it's <paramref name="eventID"/>. You will rarely need to use this instead of <c>GetActor()</c>.
+	/// </summary>
+	/// <param name="eventID">The id of the actor to find.</param>
+	/// <returns>The actor, if one was found. Null otherwise.</returns>
+	private static FPGLogicActor GetUnpatchedActor(int eventID) => Object.FindObjectsByType<FPGLogicActor>(FindObjectsSortMode.None).FirstOrDefault(actor => actor.eventID == eventID && !actor.gameObject.scene.name.StartsWith("patch"));
 
     /// <summary>
     /// Gets a patched actor by it's <paramref name="eventID"/>. You will rarely need to use this instead of <c>GetActor()</c>.
     /// </summary>
     /// <param name="eventID">The id of the actor to find.</param>
     /// <returns>The actor, if one was found. Null otherwise.</returns>
-    private static FPGLogicActor GetPatchedActor(int eventID)
-    {
-        return Object.FindObjectsByType<FPGLogicActor>(FindObjectsSortMode.None).FirstOrDefault(actor => actor.eventID == eventID && actor.gameObject.scene.name.StartsWith("patch"));
-    }
-
-    /// <summary>
-    /// Gets an actor by it's <paramref name="eventID"/>.
-    /// </summary>
-    /// <param name="eventID">The id of the actor to find.</param>
-    /// <returns>The actor, if one was found. Null otherwise.</returns>
-    private static FPGLogicActor GetActor(int eventID)
-    {
-        return GetPatchedActor(eventID) ?? GetUnpatchedActor(eventID);
-    }
+    private static FPGLogicActor GetPatchedActor(int eventID) => Object.FindObjectsByType<FPGLogicActor>(FindObjectsSortMode.None).FirstOrDefault(actor => actor.eventID == eventID && actor.gameObject.scene.name.StartsWith("patch"));
 
     [HarmonyPatch(typeof(FPGLogicActor), "Awake")]
     public class FixNullReferenceException

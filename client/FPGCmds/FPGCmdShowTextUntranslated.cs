@@ -1,6 +1,6 @@
 ﻿using FangamerRPG;
 
-namespace Offipelago.FPGCmds;
+namespace AP_OFF.FPGCmds;
 
 // A version of FPGCmdShowText that doesn't try to get a translated string.
 internal class FPGCmdShowTextUntranslated : FPGCmdShowText

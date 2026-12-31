@@ -1,22 +1,23 @@
-﻿using BepInEx;
+﻿using AP_OFF.Archipelago;
+using AP_OFF.Explorer;
+using AP_OFF.Utils;
+using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Unity.Mono;
 using FangamerRPG;
 using HarmonyLib;
-using Offipelago.Archipelago;
-using Offipelago.Utils;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using UnityEngine;
 
-namespace Offipelago;
+namespace AP_OFF;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
-public class Offipelago : BaseUnityPlugin
+public class APOff : BaseUnityPlugin
 {
-	public const string PluginGUID = "com.westcraft.offipelago";
-	public const string PluginName = "Offipelago";
+	public const string PluginGUID = "com.westcraft.apoff";
+	public const string PluginName = "AP OFF";
 	public const string PluginVersion = "1.0.0";
 
 	public const string ModDisplayInfo = $"{PluginName} v{PluginVersion}";

@@ -1,10 +1,10 @@
-﻿using BepInEx;
-using Offipelago.Archipelago;
+﻿using AP_OFF.Archipelago;
+using BepInEx;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Offipelago.Utils
+namespace AP_OFF.Utils
 {
 	// shamelessly stolen from oc2-modding https://github.com/toasterparty/oc2-modding/blob/main/OC2Modding/GameLog.cs
 	public static class ArchipelagoConsole
@@ -42,7 +42,7 @@ namespace Offipelago.Utils
 				logLines.RemoveAt(0);
 			}
 			logLines.Add(message);
-			Offipelago.Logger.LogMessage(message);
+			APOff.Logger.LogMessage(message);
 			lastUpdateTime = Time.time;
 			UpdateWindow();
 		}
@@ -71,7 +71,7 @@ namespace Offipelago.Utils
 			CommandText = GUI.TextField(CommandTextRect, CommandText);
 			if (!CommandText.IsNullOrWhiteSpace() && GUI.Button(SendCommandButton, "Send"))
 			{
-				Offipelago.ArchipelagoClient.SendMessage(CommandText);
+				APOff.ArchipelagoClient.SendMessage(CommandText);
 				CommandText = "";
 			}
 		}

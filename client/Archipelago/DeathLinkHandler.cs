@@ -3,7 +3,7 @@ using BepInEx;
 using System;
 using System.Collections.Generic;
 
-namespace Offipelago.Archipelago
+namespace AP_OFF.Archipelago
 {
 	public class DeathLinkHandler
 	{
@@ -56,7 +56,7 @@ namespace Offipelago.Archipelago
 		{
 			deathLinks.Enqueue(deathLink);
 
-			Offipelago.Logger.LogDebug(deathLink.Cause.IsNullOrWhiteSpace()
+			APOff.Logger.LogDebug(deathLink.Cause.IsNullOrWhiteSpace()
 				? $"Received Death Link from: {deathLink.Source}"
 				: deathLink.Cause);
 		}
@@ -75,11 +75,11 @@ namespace Offipelago.Archipelago
 				var cause = deathLink.Cause.IsNullOrWhiteSpace() ? GetDeathLinkCause(deathLink) : deathLink.Cause;
 
 				//TODO kill the player
-				Offipelago.Logger.LogMessage(cause);
+				APOff.Logger.LogMessage(cause);
 			}
 			catch (Exception e)
 			{
-				Offipelago.Logger.LogError(e);
+				APOff.Logger.LogError(e);
 			}
 		}
 
@@ -102,7 +102,7 @@ namespace Offipelago.Archipelago
 			{
 				if (!deathLinkEnabled) return;
 
-				Offipelago.Logger.LogMessage("sharing your death...");
+				APOff.Logger.LogMessage("sharing your death...");
 
 				// add the cause here
 				var linkToSend = new DeathLink(slotName);
@@ -111,7 +111,7 @@ namespace Offipelago.Archipelago
 			}
 			catch (Exception e)
 			{
-				Offipelago.Logger.LogError(e);
+				APOff.Logger.LogError(e);
 			}
 		}
 	}

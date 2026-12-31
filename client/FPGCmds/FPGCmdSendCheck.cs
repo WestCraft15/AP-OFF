@@ -1,6 +1,6 @@
 ﻿using FangamerRPG;
 
-namespace Offipelago.FPGCmds;
+namespace AP_OFF.FPGCmds;
 
 // An FPGCommand that sends an Archipelago check when activated.
 internal class FPGCmdSendCheck(long locationID) : FPGCommand
@@ -9,8 +9,8 @@ internal class FPGCmdSendCheck(long locationID) : FPGCommand
 
     public override void Activate(FPGLogicInterpreter logic)
     {
-        Offipelago.ArchipelagoClient.session.Locations.CompleteLocationChecksAsync(locationID);
+        APOff.ArchipelagoClient.CompleteLocationChecksAsync(locationID);
 
-        Offipelago.Logger.LogMessage($"Sent Check: {locationID}");
+        APOff.Logger.LogMessage($"Sent Check: {locationID}");
     }
 }

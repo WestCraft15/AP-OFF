@@ -1,33 +1,36 @@
-﻿using BepInEx.Logging;
+﻿using AP_OFF.Utils;
+using BepInEx.Logging;
 using FangamerRPG;
 using HarmonyLib;
-using OFFGame.Battle;
-using Offipelago.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-namespace Offipelago;
+namespace AP_OFF.Explorer;
 
 public class OffExplorer : MonoBehaviour
 {
-	int current_actor = 1;
+	private int current_actor = 1;
 
-	readonly InputAction next_room_action = new(binding: "/Keyboard/p");
-	readonly InputAction prev_room_action = new(binding: "/Keyboard/o");
-	readonly InputAction toggle_alpha_action = new(binding: "/Keyboard/1");
-	readonly InputAction toggle_omega_action = new(binding: "/Keyboard/2");
-	readonly InputAction toggle_epsilon_action = new(binding: "/Keyboard/3");
-	readonly InputAction level_alpha_action = new(binding: "/Keyboard/7");
-	readonly InputAction level_omega_action = new(binding: "/Keyboard/8");
-	readonly InputAction level_epsilon_action = new(binding: "/Keyboard/9");
-	readonly InputAction toggle_noclip_action = new(binding: "/Keyboard/n");
-	readonly InputAction up_action = new(binding: "/Keyboard/i");
-	readonly InputAction down_action = new(binding: "/Keyboard/k");
-	readonly InputAction accept_action = new(binding: "/Keyboard/l");
-	readonly InputAction list_action = new(binding: "/Keyboard/j");
+	private static readonly Dictionary<string, string> action_mappings = new() {
+		{"next_room", "p"},
+		{"prev_room", "o"},
+		{"toggle_alpha", "1"},
+		{"toggle_omega", "2"},
+		{"toggle_epsilon", "3"},
+		{"level_alpha", "7"},
+		{"level_omega", "8"},
+		{"level_epsilon", "9"},
+		{"toggle_noclip", "n"},
+		{"up", "i"},
+		{"down", "k"},
+		{"accept", "l"},
+		{"list", "j"},
+	};
+
+	private readonly Dictionary<string, InputAction> actions = [];
 
 	public static OffExplorer instance;
 
@@ -48,22 +51,17 @@ public class OffExplorer : MonoBehaviour
 	{
 		logger.LogInfo("Started OFF Explorer v1.0");
 
-		next_room_action.Enable();
-		prev_room_action.Enable();
-		toggle_alpha_action.Enable();
-		toggle_omega_action.Enable();
-		toggle_epsilon_action.Enable();
-		level_alpha_action.Enable();
-		level_omega_action.Enable();
-		level_epsilon_action.Enable();
-		toggle_noclip_action.Enable();
-		up_action.Enable();
-		down_action.Enable();
-		accept_action.Enable();
-		list_action.Enable();
+		foreach (var action in action_mappings)
+		{
+			InputAction inputAction = new(binding: $"/Keyboard/{action.Value}");
+			actions.Add(action.Key, inputAction);
+			inputAction.Enable();
+		}
 
 		instance = this;
 	}
+
+	bool Pressed(string action) => actions[action].WasPressedThisFrame();
 
 	// Runs on every frame.
 	// Handles keybinds, as well as updating the message display.
@@ -72,25 +70,25 @@ public class OffExplorer : MonoBehaviour
 		if (FPGOverworldMode.instance is null)
 			return;
 
-		if (toggle_noclip_action.WasPressedThisFrame())
+		if (Pressed("toggle_noclip"))
 		{
 			ArchipelagoConsole.LogMessage(noclip ? "Noclip deactivated" : "Noclip activated");
 			noclip = !noclip;
 		}
 
-		if (next_room_action.WasPressedThisFrame())
+		if (Pressed("next_room"))
 		{
 			ArchipelagoConsole.LogMessage("Loading next scene");
 			FPGOverworldMode.instance.PrepareMapTravel(System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1)), new Vector2Int(0, 0), GridDirection.North);
 		}
 
-		if (prev_room_action.WasPressedThisFrame())
+		if (Pressed("prev_room"))
 		{
 			ArchipelagoConsole.LogMessage("Loading previous scene");
 			FPGOverworldMode.instance.PrepareMapTravel(System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(SceneManager.GetActiveScene().buildIndex - 1)), new Vector2Int(0, 0), GridDirection.North);
 		}
 
-		if (toggle_alpha_action.WasPressedThisFrame())
+		if (Pressed("toggle_alpha"))
 		{
 			var enabled = FPGOverworldMode.instance.gameState.GetActivePartyMembers().Any((m) => m.characterID == 2);
 			if (enabled)
@@ -100,7 +98,7 @@ public class OffExplorer : MonoBehaviour
 			ArchipelagoConsole.LogMessage(enabled ? "Alpha disabled" : "Alpha enabled");
 		}
 
-		if (toggle_omega_action.WasPressedThisFrame())
+		if (Pressed("toggle_omega"))
 		{
 			var enabled = FPGOverworldMode.instance.gameState.GetActivePartyMembers().Any((m) => m.characterID == 3);
 			if (enabled)
@@ -110,7 +108,7 @@ public class OffExplorer : MonoBehaviour
 			ArchipelagoConsole.LogMessage(enabled ? "Omega disabled" : "Omega enabled");
 		}
 
-		if (toggle_epsilon_action.WasPressedThisFrame())
+		if (Pressed("toggle_epsilon"))
 		{
 			var enabled = FPGOverworldMode.instance.gameState.GetActivePartyMembers().Any((m) => m.characterID == 4);
 			if (enabled)
@@ -120,25 +118,25 @@ public class OffExplorer : MonoBehaviour
 			ArchipelagoConsole.LogMessage(enabled ? "Epsilon disabled" : "Epsilon enabled");
 		}
 
-		if (level_alpha_action.WasPressedThisFrame())
+		if (Pressed("level_alpha"))
 		{
 			FPGOverworldMode.instance.gameState.partyMemberStates[3].LevelUp(1);
 			ArchipelagoConsole.LogMessage("Alpha leveled up");
 		}
 
-		if (level_omega_action.WasPressedThisFrame())
+		if (Pressed("level_omega"))
 		{
 			FPGOverworldMode.instance.gameState.partyMemberStates[4].LevelUp(1);
 			ArchipelagoConsole.LogMessage("Omega leveled up");
 		}
 
-		if (level_epsilon_action.WasPressedThisFrame())
+		if (Pressed("level_epsilon"))
 		{
 			FPGOverworldMode.instance.gameState.partyMemberStates[5].LevelUp(1);
 			ArchipelagoConsole.LogMessage("Epsilon leveled up");
 		}
 
-		if (up_action.WasPressedThisFrame())
+		if (Pressed("up"))
 		{
 			current_actor++;
 			var actor = GetActor(current_actor);
@@ -148,7 +146,7 @@ public class OffExplorer : MonoBehaviour
 				ArchipelagoConsole.LogMessage($"Selected actor {current_actor} ({actor.name})");
 		}
 
-		if (down_action.WasPressedThisFrame())
+		if (Pressed("down"))
 		{
 			current_actor--;
 			var actor = GetActor(current_actor);
@@ -158,7 +156,7 @@ public class OffExplorer : MonoBehaviour
 				ArchipelagoConsole.LogMessage($"Selected actor {current_actor} ({actor.name})");
 		}
 
-		if (accept_action.WasPressedThisFrame())
+		if (Pressed("accept"))
 		{
 			var actor = GetActor(current_actor);
 			if (actor is null)
@@ -167,25 +165,23 @@ public class OffExplorer : MonoBehaviour
 			for (var i = 0; i < actor.states.Count; i++)
 			{
 				states += $"    {i}:\n";
-				var indent = 0;
 				for (var j = 0; j < actor.states[i].commands.Count; j++)
 				{
-					var subIndent = 0;
-					var desc = CommandDescription(actor.states[i].commands[j], ref indent, ref subIndent);
-					states += $"{Indent(indent - subIndent)}      {j}: {desc}\n";
+					var desc = CommandDescription(actor.states[i].commands[j]);
+					states += $"{Indent(actor.states[i].commands[j])}      {j}: {desc}\n";
 				}
 			}
 			logger.LogInfo($"\nInfo for actor {current_actor} ({actor.name}):\n  Position: {actor.GetTruePosition()}\n  States:\n{states}");
 			ArchipelagoConsole.LogMessage($"Actor info printed to console");
 		}
 
-		if (list_action.WasPressedThisFrame())
+		if (Pressed("list"))
 		{
 			ScanRoom();
 		}
 	}
 
-	// Run when a new room is loaded.
+	// Runs after a room is loaded.
 	public void NewRoom()
 	{
 		//ScanRoom(); // not super useful right now
@@ -235,34 +231,26 @@ public class OffExplorer : MonoBehaviour
 	}
 
 	// Gets a string representation of an FPGCommand.
-	private static string CommandDescription(FPGCommand command, ref int indent, ref int subIndent)
+	private static string CommandDescription(FPGCommand command)
 	{
 		switch (command.GetType().Name)
 		{
 			case "FPGCmdShowChoices":
-				indent += 2;
-				subIndent = 2;
 				return "ShowChoices";
 
 			case "FPGCmdIfChoice":
-				subIndent = 1;
 				return $"If (Choice == \"{((FPGCmdIfChoice)command).choice}\")";
 
 			case "FPGCmdIf":
-				indent++;
-				subIndent = 1;
 				return $"If ({FormatIfConditions(((FPGCmdIf)command).conditions)})";
 
 			case "FPGCmdElse":
-				subIndent = 1;
 				return "Else";
 
 			case "FPGCmdEndIf":
-				indent--;
 				return "EndIf";
 
 			case "FPGCmdEndChoices":
-				indent -= 2;
 				return "EndChoices";
 
 			case "FPGCmdGoto":
@@ -304,38 +292,26 @@ public class OffExplorer : MonoBehaviour
 	}
 
 	// Converts FPGCondVariable.OpType into a more standard notation.
-	private static string FormatOperandType(FPGCondVariable.OpType opType)
+	private static string FormatOperandType(FPGCondVariable.OpType opType) => opType switch
 	{
-		return opType switch
-		{
-			FPGCondVariable.OpType.Equals => "==",
-			FPGCondVariable.OpType.NotEquals => "!=",
-			FPGCondVariable.OpType.EqOrMore => ">=",
-			FPGCondVariable.OpType.EqOrLess => "<=",
-			FPGCondVariable.OpType.More => ">",
-			FPGCondVariable.OpType.Less => "<",
-			_ => "?",
-		};
-	}
+		FPGCondVariable.OpType.Equals => "==",
+		FPGCondVariable.OpType.NotEquals => "!=",
+		FPGCondVariable.OpType.EqOrMore => ">=",
+		FPGCondVariable.OpType.EqOrLess => "<=",
+		FPGCondVariable.OpType.More => ">",
+		FPGCondVariable.OpType.Less => "<",
+		_ => "?",
+	};
 
-	// Indents FPGCommand based on their depth inside of FPGCmdIf/FPGCmdIfChoice.
-	// Could probably use the built in FPGCommand.indent, but I didn't trust it to be accurate.
-	private static string Indent(int indent)
+	// Returns a string of spaces for indentation.
+	private static string Indent(FPGCommand command)
 	{
 		string str = "";
-		for (var i = 0; i < indent; i++)
+		for (var i = 0; i < command.indent; i++)
 		{
 			str += "  ";
 		}
 		return str;
-	}
-
-	// Leftover from an earlier version.
-	// I kept it just in case I needed to patch encounters at some point.
-	[HarmonyPatch(typeof(BATMain), "LoadEncounter")]
-	public class LoadEncounter_Patch
-	{
-		static void Prefix(ref BATEncounter encounter) { }
 	}
 
 	// Activates noclip by simply telling the game that all movement is valid.

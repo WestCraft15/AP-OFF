@@ -1,14 +1,15 @@
-﻿using Archipelago.MultiClient.Net;
+﻿using AP_OFF.Utils;
+using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Packets;
-using Offipelago.Utils;
 using System;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 
-namespace Offipelago.Archipelago
+namespace AP_OFF.Archipelago
 {
 	public class ArchipelagoClient
 	{
@@ -20,7 +21,7 @@ namespace Offipelago.Archipelago
 
 		public static ArchipelagoData ServerData = new();
 		private DeathLinkHandler DeathLinkHandler;
-		public ArchipelagoSession session;
+		private ArchipelagoSession session;
 
 		/// <summary>
 		/// call to connect to an Archipelago session. Connection info should already be set up on ServerData
@@ -37,7 +38,7 @@ namespace Offipelago.Archipelago
 			}
 			catch (Exception e)
 			{
-				Offipelago.Logger.LogError(e);
+				APOff.Logger.LogError(e);
 			}
 
 			TryConnect();
@@ -75,7 +76,7 @@ namespace Offipelago.Archipelago
 			}
 			catch (Exception e)
 			{
-				Offipelago.Logger.LogError(e);
+				APOff.Logger.LogError(e);
 				HandleConnectResult(new LoginFailure(e.ToString()));
 				attemptingConnection = false;
 			}
@@ -107,7 +108,7 @@ namespace Offipelago.Archipelago
 				outText = $"Failed to connect to {ServerData.Uri} as {ServerData.SlotName}.";
 				outText = failure.Errors.Aggregate(outText, (current, error) => current + $"\n    {error}");
 
-				Offipelago.Logger.LogError(outText);
+				APOff.Logger.LogError(outText);
 
 				Authenticated = false;
 				Disconnect();
@@ -122,7 +123,7 @@ namespace Offipelago.Archipelago
 		/// </summary>
 		private void Disconnect()
 		{
-			Offipelago.Logger.LogDebug("disconnecting from server...");
+			APOff.Logger.LogDebug("disconnecting from server...");
 			session?.Socket.DisconnectAsync();
 			session = null;
 			Authenticated = false;
@@ -157,7 +158,7 @@ namespace Offipelago.Archipelago
 		/// <param name="message">message received from the server</param>
 		private void OnSessionErrorReceived(Exception e, string message)
 		{
-			Offipelago.Logger.LogError(e);
+			APOff.Logger.LogError(e);
 			ArchipelagoConsole.LogMessage(message);
 		}
 
@@ -167,8 +168,14 @@ namespace Offipelago.Archipelago
 		/// <param name="reason"></param>
 		private void OnSessionSocketClosed(string reason)
 		{
-			Offipelago.Logger.LogError($"Connection to Archipelago lost: {reason}");
+			APOff.Logger.LogError($"Connection to Archipelago lost: {reason}");
 			Disconnect();
 		}
+
+		/// <summary>
+		/// Exposes session.Locations.CompleteLocationChecksAsync
+		/// </summary>
+		/// <param name="ids"></param>
+		public Task CompleteLocationChecksAsync(params long[] ids) => session.Locations.CompleteLocationChecksAsync(ids);
 	}
 }

@@ -8,7 +8,7 @@ Archipelago for OFF (2025).
 ## Installation
 - Add [BepInEx 6.0.0-pre.2 (Mono)](https://github.com/BepInEx/BepInEx/releases/tag/v6.0.0-pre.2) to your copy of OFF.
 - Build the mod.
-- The plugin will be automatically placed in your OFF install (assuming it's in the default `C:\Program Files (x86)\Steam\steamapps\common\OFF`)
+- The plugin will be automatically placed in your OFF install (assuming it's in `C:\Program Files (x86)\Steam\steamapps\common\OFF`)
 
 ## OffExplorer
 A custom made event browser for OFF. Allows you to look through all actors in a room.
